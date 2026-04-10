@@ -12,8 +12,11 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1">
-        {/* Hero Section - ABV Style */}
+        {/* Hero Section - ABV Style with Enhanced Yellow Accents */}
         <section className="relative bg-gradient-to-br from-[#0047AB] via-[#003380] to-[#002860] py-16 lg:py-24 overflow-hidden">
+          {/* Yellow accent decorative elements */}
+          <div className="absolute top-20 right-20 w-72 h-72 bg-[#FFD700] rounded-full opacity-10 blur-3xl" />
+          <div className="absolute bottom-20 left-10 w-96 h-96 bg-[#FFA500] rounded-full opacity-10 blur-3xl" />
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0" style={{
@@ -98,14 +101,15 @@ export default function HomePage() {
         </section>
 
         {/* Categories Section */}
-        <section className="py-16 bg-[#F8FAFC]">
+        <section className="py-16 bg-gradient-to-b from-[#F8FAFC] via-[#FFFBEB] to-[#F8FAFC]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
+              <Badge className="bg-[#FFD700] text-black mb-4">📚 КАТЕГОРИИ</Badge>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#0047AB] mb-4">
-                Категории
+                Разгледайте по категории
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Разгледайте нашите категории и намерете точно това, което търсите
+                Изберете от нашите специализирани категории и намерете точно това, което търсите
               </p>
             </div>
             
@@ -114,13 +118,15 @@ export default function HomePage() {
                 <Link
                   key={category.slug}
                   href={`/catalog?category=${category.slug}`}
-                  className="group bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-lg transition-all border border-gray-100 hover:border-[#0047AB]/30 hover:-translate-y-1"
+                  className="group bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-lg transition-all border-2 border-transparent hover:border-[#FFD700] relative overflow-hidden"
                 >
-                  <div className="w-14 h-14 mx-auto mb-4 bg-[#E8F0FE] rounded-full flex items-center justify-center group-hover:bg-[#0047AB] transition-colors">
-                    <category.icon className="h-7 w-7 text-[#0047AB] group-hover:text-white" />
+                  {/* Yellow accent on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#FFD700]/0 to-[#FFA500]/0 group-hover:from-[#FFD700]/10 group-hover:to-[#FFA500]/10 transition-all" />
+                  <div className="w-14 h-14 mx-auto mb-4 bg-[#E8F0FE] group-hover:bg-[#FFD700] rounded-full flex items-center justify-center transition-colors relative z-10">
+                    <category.icon className="h-7 w-7 text-[#0047AB] group-hover:text-black" />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-1">{category.name}</h3>
-                  <p className="text-sm text-muted-foreground">{category.count} книги</p>
+                  <h3 className="font-semibold text-foreground group-hover:text-[#0047AB] transition-colors relative z-10">{category.name}</h3>
+                  <p className="text-sm text-muted-foreground mt-1 relative z-10">{category.count} книги</p>
                 </Link>
               ))}
             </div>
@@ -228,15 +234,16 @@ export default function HomePage() {
         </section>
 
         {/* Features */}
-        <section className="py-16 bg-[#F8FAFC]">
+        <section className="py-16 bg-gradient-to-b from-[#F8FAFC] to-[#FFFBEB]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
+              <Badge className="bg-[#FFD700] text-black mb-4">⭐ ПРЕДИМСТВА</Badge>
               <h2 className="font-heading text-3xl font-bold text-[#0047AB]">Защо да изберете АБВ?</h2>
             </div>
             <div className="grid md:grid-cols-4 gap-8">
               {features.map((feature, index) => (
-                <div key={index} className="text-center space-y-4">
-                  <div className="w-16 h-16 mx-auto bg-[#0047AB] rounded-full flex items-center justify-center text-white">
+                <div key={index} className="text-center space-y-4 group">
+                  <div className={`w-16 h-16 mx-auto ${index % 2 === 0 ? 'bg-[#0047AB]' : 'bg-[#FFD700]'} rounded-full flex items-center justify-center ${index % 2 === 0 ? 'text-white' : 'text-black'} group-hover:scale-110 transition-transform shadow-lg`}>
                     <feature.icon className="h-8 w-8" />
                   </div>
                   <h3 className="font-heading text-xl font-semibold text-[#0047AB]">{feature.title}</h3>
@@ -250,22 +257,29 @@ export default function HomePage() {
         {/* Newsletter */}
         <section className="py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#E8F0FE] rounded-2xl p-8 md:p-12 text-center">
-              <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#0047AB] mb-4">
-                Абонирайте се за нашия бюлетин
-              </h2>
-              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Получавайте първи информация за нови заглавия, промоции и специални оферти
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <Input 
-                  type="email" 
-                  placeholder="Вашият email адрес" 
-                  className="flex-1 border-[#0047AB]/20"
-                />
-                <Button className="bg-[#0047AB] hover:bg-[#003380]">
-                  Абонирай се
-                </Button>
+            <div className="bg-gradient-to-r from-[#E8F0FE] via-[#FFFBEB] to-[#E8F0FE] rounded-2xl p-8 md:p-12 text-center border-2 border-[#FFD700]/30 relative overflow-hidden">
+              {/* Decorative yellow elements */}
+              <div className="absolute top-0 left-0 w-32 h-32 bg-[#FFD700]/20 rounded-full -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute bottom-0 right-0 w-48 h-48 bg-[#FFA500]/20 rounded-full translate-x-1/4 translate-y-1/4" />
+              
+              <div className="relative z-10">
+                <Badge className="bg-[#FFD700] text-black mb-4">📧 БЮЛЕТИН</Badge>
+                <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#0047AB] mb-4">
+                  Абонирайте се за новини и оферти
+                </h2>
+                <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+                  Получавайте първи информация за нови заглавия, промоции и специални отстъпки до 30%
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                  <Input 
+                    type="email" 
+                    placeholder="Вашият email адрес" 
+                    className="flex-1 border-[#FFD700] focus:border-[#FFA500] focus:ring-[#FFD700]"
+                  />
+                  <Button className="bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold">
+                    Абонирай се
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

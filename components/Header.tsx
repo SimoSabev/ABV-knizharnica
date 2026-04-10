@@ -22,38 +22,46 @@ import {
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top Bar - ABV Blue */}
-      <div className="bg-[#0047AB] text-white py-2 text-sm">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      {/* Top Bar - ABV Blue with Yellow accent */}
+      <div className="bg-[#0047AB] text-white py-2 text-sm relative overflow-hidden">
+        {/* Yellow decorative element */}
+        <div className="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-[#FFD700]/20 to-transparent" />
+        
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <Phone className="h-3 w-3" />
+              <Phone className="h-3 w-3 text-[#FFD700]" />
               0888 146 896
             </span>
             <span className="hidden sm:inline text-white/60">|</span>
-            <span className="hidden sm:inline">Безплатна доставка над 50 лв</span>
+            <span className="hidden sm:inline">
+              <span className="text-[#FFD700] font-semibold">★</span> Безплатна доставка над 50 лв
+            </span>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/stores" className="hover:text-[#FFA500] transition-colors flex items-center gap-1">
-              <Store className="h-3 w-3" />
+            <Link href="/stores" className="hover:text-[#FFD700] transition-colors flex items-center gap-1">
+              <Store className="h-3 w-3 text-[#FFD700]" />
               <span className="hidden sm:inline">4 магазина във Варна</span>
             </Link>
           </div>
         </div>
       </div>
+      
+      {/* Yellow Accent Bar */}
+      <div className="h-1 bg-gradient-to-r from-[#0047AB] via-[#FFD700] to-[#FFA500]" />
 
       {/* Main Header */}
       <div className="bg-white border-b shadow-sm">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-4">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
-              <div className="bg-gradient-to-br from-[#0047AB] to-[#003380] text-white p-2.5 rounded-lg shadow-lg">
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0 group">
+              <div className="bg-gradient-to-br from-[#0047AB] to-[#003380] text-white p-2.5 rounded-lg shadow-lg group-hover:shadow-[#FFD700]/50 transition-shadow border-2 border-transparent group-hover:border-[#FFD700]">
                 <BookOpen className="h-7 w-7" />
               </div>
               <div>
-                <h1 className="font-heading text-2xl font-bold text-[#0047AB] leading-none">АБВ</h1>
-                <p className="text-xs text-muted-foreground font-medium tracking-wide">ТЕХНИЧЕСКА КНИЖАРНИЦА</p>
+                <h1 className="font-heading text-2xl font-bold bg-gradient-to-r from-[#0047AB] to-[#003380] bg-clip-text text-transparent leading-none">АБВ</h1>
+                <p className="text-xs text-[#FFA500] font-bold tracking-wide">ТЕХНИЧЕСКА КНИЖАРНИЦА</p>
               </div>
             </Link>
 
@@ -100,7 +108,7 @@ export default function Header() {
                 />
                 <Button 
                   size="sm" 
-                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#0047AB] hover:bg-[#003380] h-7"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold h-7"
                 >
                   Търси
                 </Button>
@@ -152,9 +160,9 @@ export default function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Button variant="ghost" size="icon" className="relative">
-                <ShoppingCart className="h-5 w-5 text-[#0047AB]" />
-                <span className="absolute -top-1 -right-1 bg-[#FFA500] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+              <Button variant="ghost" size="icon" className="relative group">
+                <ShoppingCart className="h-5 w-5 text-[#0047AB] group-hover:text-[#FFD700] transition-colors" />
+                <span className="absolute -top-1 -right-1 bg-[#FFD700] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-white">
                   0
                 </span>
               </Button>
@@ -206,26 +214,26 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Category Bar */}
-      <div className="bg-[#E8F0FE] border-b hidden lg:block">
+      {/* Category Bar with Yellow Accent */}
+      <div className="bg-gradient-to-r from-[#E8F0FE] via-[#FFFBEB] to-[#E8F0FE] border-b-2 border-[#FFD700]/30 hidden lg:block">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6 py-2 text-sm">
-            <Link href="/catalog?category=programming" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=programming" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               Програмиране
             </Link>
-            <Link href="/catalog?category=certifications" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=certifications" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               ИТ Сертификации
             </Link>
-            <Link href="/catalog?category=textbooks" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=textbooks" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               Учебници
             </Link>
-            <Link href="/catalog?category=engineering" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=engineering" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               Инженерство
             </Link>
-            <Link href="/catalog?category=electronics" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=electronics" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               Електроника
             </Link>
-            <Link href="/catalog?category=business" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+            <Link href="/catalog?category=business" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors hover:bg-[#FFD700]/20 px-2 py-1 rounded">
               Бизнес
             </Link>
           </div>
