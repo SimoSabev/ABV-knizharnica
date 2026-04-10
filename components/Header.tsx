@@ -1,0 +1,271 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { 
+  Search, ShoppingCart, User, Menu, BookOpen, MapPin, Phone, 
+  ChevronDown, Heart, LogOut, Settings, Package, BookMarked,
+  Store, Info, Mail, Truck
+} from "lucide-react";
+import Link from "next/link";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 w-full">
+      {/* Top Bar - ABV Blue */}
+      <div className="bg-[#0047AB] text-white py-2 text-sm">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1">
+              <Phone className="h-3 w-3" />
+              0888 146 896
+            </span>
+            <span className="hidden sm:inline text-white/60">|</span>
+            <span className="hidden sm:inline">Безплатна доставка над 50 лв</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link href="/stores" className="hover:text-[#FFA500] transition-colors flex items-center gap-1">
+              <Store className="h-3 w-3" />
+              <span className="hidden sm:inline">4 магазина във Варна</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Header */}
+      <div className="bg-white border-b shadow-sm">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20 gap-4">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+              <div className="bg-gradient-to-br from-[#0047AB] to-[#003380] text-white p-2.5 rounded-lg shadow-lg">
+                <BookOpen className="h-7 w-7" />
+              </div>
+              <div>
+                <h1 className="font-heading text-2xl font-bold text-[#0047AB] leading-none">АБВ</h1>
+                <p className="text-xs text-muted-foreground font-medium tracking-wide">ТЕХНИЧЕСКА КНИЖАРНИЦА</p>
+              </div>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-1">
+              <NavDropdown 
+                title="Категории" 
+                items={categoryItems}
+              />
+              <Link 
+                href="/promotions" 
+                className="px-4 py-2 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-md transition-colors"
+              >
+                Промоции
+              </Link>
+              <Link 
+                href="/stores" 
+                className="px-4 py-2 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-md transition-colors"
+              >
+                Магазини
+              </Link>
+              <Link 
+                href="/about" 
+                className="px-4 py-2 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-md transition-colors"
+              >
+                За нас
+              </Link>
+              <Link 
+                href="/contact" 
+                className="px-4 py-2 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-md transition-colors"
+              >
+                Контакти
+              </Link>
+            </nav>
+
+            {/* Search Bar */}
+            <div className="flex-1 max-w-lg hidden md:block">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  type="search"
+                  placeholder="Търсене по заглавие, автор, ISBN..."
+                  className="pl-10 w-full border-[#0047AB]/20 focus:border-[#0047AB] focus:ring-[#0047AB]"
+                />
+                <Button 
+                  size="sm" 
+                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#0047AB] hover:bg-[#003380] h-7"
+                >
+                  Търси
+                </Button>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="relative hidden sm:flex">
+                <Heart className="h-5 w-5 text-[#0047AB]" />
+              </Button>
+              
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="hidden sm:flex">
+                    <User className="h-5 w-5 text-[#0047AB]" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuItem asChild>
+                    <Link href="/account" className="flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      Моят профил
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/account/orders" className="flex items-center gap-2">
+                      <Package className="h-4 w-4" />
+                      Моите поръчки
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/account/wishlist" className="flex items-center gap-2">
+                      <Heart className="h-4 w-4" />
+                      Любими
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/account/settings" className="flex items-center gap-2">
+                      <Settings className="h-4 w-4" />
+                      Настройки
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-red-600">
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Изход
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <Button variant="ghost" size="icon" className="relative">
+                <ShoppingCart className="h-5 w-5 text-[#0047AB]" />
+                <span className="absolute -top-1 -right-1 bg-[#FFA500] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                  0
+                </span>
+              </Button>
+
+              {/* Mobile Menu */}
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="lg:hidden">
+                    <Menu className="h-5 w-5 text-[#0047AB]" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px]">
+                  <div className="flex flex-col gap-4 mt-8">
+                    <Link href="/catalog" className="text-lg font-medium text-[#0047AB]">
+                      Всички книги
+                    </Link>
+                    <Link href="/catalog?category=programming" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
+                      Програмиране
+                    </Link>
+                    <Link href="/catalog?category=certifications" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
+                      Сертификации
+                    </Link>
+                    <Link href="/catalog?category=textbooks" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
+                      Учебници
+                    </Link>
+                    <Link href="/promotions" className="text-lg font-medium text-[#0047AB]">
+                      Промоции
+                    </Link>
+                    <Link href="/stores" className="text-lg font-medium text-[#0047AB]">
+                      Магазини
+                    </Link>
+                    <Link href="/about" className="text-lg font-medium text-[#0047AB]">
+                      За нас
+                    </Link>
+                    <Link href="/contact" className="text-lg font-medium text-[#0047AB]">
+                      Контакти
+                    </Link>
+                    <div className="border-t pt-4 mt-4">
+                      <Link href="/account" className="text-lg font-medium text-[#0047AB] flex items-center gap-2">
+                        <User className="h-5 w-5" />
+                        Моят профил
+                      </Link>
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Category Bar */}
+      <div className="bg-[#E8F0FE] border-b hidden lg:block">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6 py-2 text-sm">
+            <Link href="/catalog?category=programming" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              Програмиране
+            </Link>
+            <Link href="/catalog?category=certifications" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              ИТ Сертификации
+            </Link>
+            <Link href="/catalog?category=textbooks" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              Учебници
+            </Link>
+            <Link href="/catalog?category=engineering" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              Инженерство
+            </Link>
+            <Link href="/catalog?category=electronics" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              Електроника
+            </Link>
+            <Link href="/catalog?category=business" className="text-[#0047AB] hover:text-[#003380] font-medium transition-colors">
+              Бизнес
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function NavDropdown({ title, items }: { title: string; items: { label: string; href: string }[] }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button 
+          variant="ghost" 
+          className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE]"
+        >
+          {title}
+          <ChevronDown className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-56">
+        {items.map((item, index) => (
+          <DropdownMenuItem key={index} asChild>
+            <Link href={item.href} className="cursor-pointer">
+              {item.label}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+const categoryItems = [
+  { label: "Всички категории", href: "/catalog" },
+  { label: "Програмиране", href: "/catalog?category=programming" },
+  { label: "ИТ Сертификации", href: "/catalog?category=certifications" },
+  { label: "Учебници", href: "/catalog?category=textbooks" },
+  { label: "Инженерство", href: "/catalog?category=engineering" },
+  { label: "Електроника", href: "/catalog?category=electronics" },
+  { label: "Бизнес", href: "/catalog?category=business" },
+];
