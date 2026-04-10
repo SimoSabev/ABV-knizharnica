@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
@@ -6,6 +8,7 @@ import {
   Store, Info, Mail, Truck
 } from "lucide-react";
 import Link from "next/link";
+import { useCart } from "@/lib/cart-context";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +23,8 @@ import {
 } from "@/components/ui/sheet";
 
 export default function Header() {
+  const { totalItems } = useCart();
+
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top Bar - ABV Blue with Yellow accent */}
@@ -160,12 +165,16 @@ export default function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Button variant="ghost" size="icon" className="relative group">
-                <ShoppingCart className="h-5 w-5 text-[#0047AB] group-hover:text-[#FFD700] transition-colors" />
-                <span className="absolute -top-1 -right-1 bg-[#FFD700] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-white">
-                  0
-                </span>
-              </Button>
+              <Link href="/cart">
+                <Button variant="ghost" size="icon" className="relative group">
+                  <ShoppingCart className="h-5 w-5 text-[#0047AB] group-hover:text-[#FFD700] transition-colors" />
+                  {totalItems > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-[#FFD700] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-white animate-pulse">
+                      {totalItems}
+                    </span>
+                  )}
+                </Button>
+              </Link>
 
               {/* Mobile Menu */}
               <Sheet>

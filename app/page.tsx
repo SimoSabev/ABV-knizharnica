@@ -1,12 +1,30 @@
+"use client";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, ShoppingCart, BookOpen, Star, ArrowRight, Phone, MapPin, Truck } from "lucide-react";
+import { ShoppingCart, BookOpen, Star, ArrowRight, Phone, MapPin, Truck, Check } from "lucide-react";
 import Link from "next/link";
+import { useCart } from "@/lib/cart-context";
+import { useState } from "react";
 
 export default function HomePage() {
+  const { addItem } = useCart();
+  const [addedId, setAddedId] = useState<number | null>(null);
+
+  const handleAddToCart = (book: typeof featuredBooks[0]) => {
+    addItem({
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      price: book.salePrice || book.price,
+    });
+    setAddedId(book.id);
+    setTimeout(() => setAddedId(null), 2000);
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -38,13 +56,17 @@ export default function HomePage() {
                   Сега и с модерен онлайн магазин!
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button size="lg" className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold px-8">
-                    Разгледай каталога
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                    Научи повече
-                  </Button>
+                  <Link href="/catalog">
+                    <Button size="lg" className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold px-8">
+                      Разгледай каталога
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <Link href="/about">
+                    <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                      Научи повече
+                    </Button>
+                  </Link>
                 </div>
                 <div className="flex items-center gap-8 pt-6">
                   <div className="text-center">
@@ -91,14 +113,16 @@ export default function HomePage() {
         </section>
 
         {/* Promotional Banner */}
-        <section className="bg-[#FFA500] py-3">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-black font-semibold">
-              🎉 Ученическа кампания 2026! Отстъпки до 25% на всички учебници и помагала!
-              <Link href="/promotions" className="ml-2 underline">Виж повече →</Link>
-            </p>
-          </div>
-        </section>
+        <Link href="/promotions">
+          <section className="bg-[#FFA500] py-3 cursor-pointer hover:bg-[#FF8C00] transition-colors">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <p className="text-black font-semibold">
+                🎉 Ученическа кампания 2026! Отстъпки до 25% на всички учебници и помагала!
+                <span className="ml-2 underline">Виж повече →</span>
+              </p>
+            </div>
+          </section>
+        </Link>
 
         {/* Categories Section */}
         <section className="py-16 bg-gradient-to-b from-[#F8FAFC] via-[#FFFBEB] to-[#F8FAFC]">
@@ -138,6 +162,7 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-8">
               <div>
+                <Badge className="bg-[#FFD700] text-black mb-2">⭐ ПРЕПОРЪЧАНИ</Badge>
                 <h2 className="font-heading text-3xl font-bold text-[#0047AB]">Препоръчани книги</h2>
                 <p className="text-muted-foreground mt-1">Най-продаваните заглавия този месец</p>
               </div>
@@ -161,18 +186,26 @@ export default function HomePage() {
                         </div>
                       )}
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button size="sm" className="w-full bg-white text-[#0047AB] hover:bg-[#E8F0FE]">
-                          <ShoppingCart className="h-4 w-4 mr-2" />
-                          Добави
+                        <Button 
+                          size="sm" 
+                          className="w-full bg-white text-[#0047AB] hover:bg-[#E8F0FE]"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleAddToCart(book);
+                          }}
+                        >
+                          {addedId === book.id ? (
+                            <><Check className="h-4 w-4 mr-2" /> Добавено</>
+                          ) : (
+                            <><ShoppingCart className="h-4 w-4 mr-2" /> Добави</>
+                          )}
                         </Button>
                       </div>
                     </div>
                   </Link>
                   <div className="p-4">
                     <Link href={`/book/${book.id}`}>
-                      <h3 className="font-semibold line-clamp-2 mb-1 group-hover:text-[#0047AB] transition-colors">
-                        {book.title}
-                      </h3>
+                      <h3 className="font-semibold line-clamp-2 mb-1 group-hover:text-[#0047AB] transition-colors">{book.title}</h3>
                     </Link>
                     <p className="text-sm text-muted-foreground mb-2">{book.author}</p>
                     <div className="flex items-center gap-1 mb-2">
@@ -193,6 +226,17 @@ export default function HomePage() {
                         )}
                       </div>
                     </div>
+                    <Button 
+                      size="sm" 
+                      className="w-full mt-3 bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold"
+                      onClick={() => handleAddToCart(book)}
+                    >
+                      {addedId === book.id ? (
+                        <><Check className="h-4 w-4 mr-2" /> Добавено</>
+                      ) : (
+                        <><ShoppingCart className="h-4 w-4 mr-2" /> Добави</>
+                      )}
+                    </Button>
                   </div>
                 </div>
               ))}
@@ -205,30 +249,34 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-8">
               {/* Promo 1 */}
-              <div className="bg-white/10 backdrop-blur rounded-2xl p-8 text-white relative overflow-hidden">
-                <div className="relative z-10">
-                  <Badge className="bg-[#FFA500] text-black mb-4">ПРОМОЦИЯ</Badge>
-                  <h3 className="font-heading text-2xl font-bold mb-2">Ученическа кампания 2026</h3>
-                  <p className="text-white/80 mb-4">Отстъпки до 25% на всички учебници и помагала за новата учебна година</p>
-                  <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
-                    Разгледай
-                  </Button>
+              <Link href="/promotions">
+                <div className="bg-white/10 backdrop-blur rounded-2xl p-8 text-white relative overflow-hidden hover:bg-white/20 transition-colors cursor-pointer h-full">
+                  <div className="relative z-10">
+                    <Badge className="bg-[#FFA500] text-black mb-4">ПРОМОЦИЯ</Badge>
+                    <h3 className="font-heading text-2xl font-bold mb-2">Ученическа кампания 2026</h3>
+                    <p className="text-white/80 mb-4">Отстъпки до 25% на всички учебници и помагала за новата учебна година</p>
+                    <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
+                      Разгледай
+                    </Button>
+                  </div>
+                  <BookOpen className="absolute -bottom-4 -right-4 h-32 w-32 text-white/10" />
                 </div>
-                <BookOpen className="absolute -bottom-4 -right-4 h-32 w-32 text-white/10" />
-              </div>
+              </Link>
               
               {/* Promo 2 */}
-              <div className="bg-white/10 backdrop-blur rounded-2xl p-8 text-white relative overflow-hidden">
-                <div className="relative z-10">
-                  <Badge className="bg-[#FFA500] text-black mb-4">ТОП ОФЕРТА</Badge>
-                  <h3 className="font-heading text-2xl font-bold mb-2">IT Сертификации</h3>
-                  <p className="text-white/80 mb-4">Подгответе се за Cisco, AWS, Microsoft и CompTIA изпити с нашите специализирани книги</p>
-                  <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
-                    Виж книгите
-                  </Button>
+              <Link href="/catalog?category=certifications">
+                <div className="bg-white/10 backdrop-blur rounded-2xl p-8 text-white relative overflow-hidden hover:bg-white/20 transition-colors cursor-pointer h-full">
+                  <div className="relative z-10">
+                    <Badge className="bg-[#FFA500] text-black mb-4">ТОП ОФЕРТА</Badge>
+                    <h3 className="font-heading text-2xl font-bold mb-2">IT Сертификации</h3>
+                    <p className="text-white/80 mb-4">Подгответе се за Cisco, AWS, Microsoft и CompTIA изпити с нашите специализирани книги</p>
+                    <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
+                      Виж книгите
+                    </Button>
+                  </div>
+                  <BookOpen className="absolute -bottom-4 -right-4 h-32 w-32 text-white/10" />
                 </div>
-                <BookOpen className="absolute -bottom-4 -right-4 h-32 w-32 text-white/10" />
-              </div>
+              </Link>
             </div>
           </div>
         </section>
@@ -302,10 +350,10 @@ const categories = [
 
 const featuredBooks = [
   { id: 1, title: "JavaScript: The Definitive Guide", author: "David Flanagan", price: 89.99, salePrice: 76.49 },
-  { id: 2, title: "Clean Code: A Handbook of Agile Software Craftsmanship", author: "Robert C. Martin", price: 69.99, salePrice: null },
+  { id: 2, title: "Clean Code", author: "Robert C. Martin", price: 69.99, salePrice: null },
   { id: 3, title: "CCNA 200-301 Official Cert Guide", author: "Wendell Odom", price: 129.99, salePrice: 110.49 },
   { id: 4, title: "Математика за 12. клас", author: "М. Минчев", price: 24.99, salePrice: null },
-  { id: 5, title: "AWS Certified Solutions Architect", author: "Ben Piper", price: 99.99, salePrice: 84.99 },
+  { id: 5, title: "AWS Solutions Architect", author: "Ben Piper", price: 99.99, salePrice: 84.99 },
   { id: 6, title: "Python Crash Course", author: "Eric Matthes", price: 59.99, salePrice: null },
   { id: 7, title: "PMP Study Guide", author: "Kim Heldman", price: 149.99, salePrice: 127.49 },
   { id: 8, title: "AutoCAD 2024 Fundamentals", author: "Elise Moss", price: 79.99, salePrice: null },
@@ -333,5 +381,3 @@ const features = [
     icon: Phone
   },
 ];
-
-
