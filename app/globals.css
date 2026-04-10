@@ -49,7 +49,7 @@
 }
 
 :root {
-  /* ABV Bookshop Design System - Light Theme */
+  /* ABV Bookshop Design System - Real Brand Colors */
   --background: #FFFFFF;
   --foreground: #1A1A1A;
   --card: #FFFFFF;
@@ -57,17 +57,17 @@
   --popover: #FFFFFF;
   --popover-foreground: #1A1A1A;
   
-  /* Primary - Deep Blue (Trust, Intelligence) */
-  --primary: #1E3A5F;
+  /* Primary - ABV Blue (from logo/header) */
+  --primary: #0047AB;
   --primary-foreground: #FFFFFF;
   
-  /* Secondary - Warm Cream (Paper, Warmth) */
-  --secondary: #F5F1EB;
-  --secondary-foreground: #1A1A1A;
+  /* Secondary - Light Blue/Gray */
+  --secondary: #E8F0FE;
+  --secondary-foreground: #0047AB;
   
-  /* Accent - Terracotta (Bulgarian Cultural Connection) */
-  --accent: #B85C38;
-  --accent-foreground: #FFFFFF;
+  /* Accent - ABV Orange/Gold (from logo and accents) */
+  --accent: #FFA500;
+  --accent-foreground: #1A1A1A;
   
   /* Muted - Light Gray */
   --muted: #F5F5F4;
@@ -79,30 +79,38 @@
   /* Borders and Inputs */
   --border: #E5E7EB;
   --input: #E5E7EB;
-  --ring: #1E3A5F;
+  --ring: #0047AB;
   
-  /* Success - Sage Green */
-  --success: #7D8F69;
+  /* Success - Green */
+  --success: #22C55E;
   --success-foreground: #FFFFFF;
   
   /* Charts */
-  --chart-1: #1E3A5F;
-  --chart-2: #B85C38;
-  --chart-3: #7D8F69;
-  --chart-4: #C9A962;
+  --chart-1: #0047AB;
+  --chart-2: #FFA500;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
   --chart-5: #6B7280;
+  
+  /* ABV Specific Colors */
+  --abv-blue: #0047AB;
+  --abv-blue-dark: #003380;
+  --abv-blue-light: #1E90FF;
+  --abv-orange: #FFA500;
+  --abv-orange-dark: #FF8C00;
+  --abv-gold: #FFD700;
   
   --radius: 0.5rem;
   
   /* Sidebar */
   --sidebar: #F9FAFB;
   --sidebar-foreground: #1A1A1A;
-  --sidebar-primary: #1E3A5F;
+  --sidebar-primary: #0047AB;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F5F1EB;
-  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-accent: #E8F0FE;
+  --sidebar-accent-foreground: #0047AB;
   --sidebar-border: #E5E7EB;
-  --sidebar-ring: #1E3A5F;
+  --sidebar-ring: #0047AB;
   
   /* Custom properties */
   --font-heading: "Playfair Display", serif;
@@ -110,27 +118,27 @@
 
 .dark {
   /* ABV Bookshop Design System - Dark Theme */
-  --background: #0D1B2A;
-  --foreground: #F5F1EB;
-  --card: #1E3A5F;
-  --card-foreground: #F5F1EB;
-  --popover: #1E3A5F;
-  --popover-foreground: #F5F1EB;
+  --background: #0A1929;
+  --foreground: #F0F4F8;
+  --card: #0F2744;
+  --card-foreground: #F0F4F8;
+  --popover: #0F2744;
+  --popover-foreground: #F0F4F8;
   
-  /* Primary - Lighter Blue */
-  --primary: #3D6A9F;
+  /* Primary - ABV Blue */
+  --primary: #1E90FF;
   --primary-foreground: #FFFFFF;
   
-  /* Secondary - Darker */
-  --secondary: #1E3A5F;
-  --secondary-foreground: #F5F1EB;
+  /* Secondary - Dark Blue */
+  --secondary: #0F2744;
+  --secondary-foreground: #F0F4F8;
   
-  /* Accent - Terracotta */
-  --accent: #B85C38;
-  --accent-foreground: #FFFFFF;
+  /* Accent - ABV Orange */
+  --accent: #FFA500;
+  --accent-foreground: #1A1A1A;
   
   /* Muted */
-  --muted: #1E3A5F;
+  --muted: #0F2744;
   --muted-foreground: #9CA3AF;
   
   /* Destructive */
@@ -139,21 +147,21 @@
   /* Borders and Inputs */
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #3D6A9F;
+  --ring: #1E90FF;
   
   /* Success */
-  --success: #7D8F69;
+  --success: #22C55E;
   --success-foreground: #FFFFFF;
   
   /* Sidebar */
-  --sidebar: #0D1B2A;
-  --sidebar-foreground: #F5F1EB;
-  --sidebar-primary: #3D6A9F;
+  --sidebar: #0A1929;
+  --sidebar-foreground: #F0F4F8;
+  --sidebar-primary: #1E90FF;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1E3A5F;
-  --sidebar-accent-foreground: #F5F1EB;
+  --sidebar-accent: #0F2744;
+  --sidebar-accent-foreground: #F0F4F8;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #3D6A9F;
+  --sidebar-ring: #1E90FF;
 }
 
 @layer base {

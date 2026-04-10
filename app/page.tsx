@@ -96,13 +96,13 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary via-[#2a4a73] to-primary py-20 lg:py-32 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#0047AB] via-[#003380] to-[#0047AB] py-20 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 bg-book-pattern opacity-10" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-white space-y-6">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-sm">
-                <span className="bg-accent text-white text-xs px-2 py-0.5 rounded-full">Ново</span>
+                <span className="bg-[#FFA500] text-black text-xs px-2 py-0.5 rounded-full font-semibold">Ново</span>
                 <span>Онлайн магазин с CRM система</span>
               </div>
               <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
@@ -113,7 +113,7 @@ export default function HomePage() {
                 Сега и с онлайн поръчка!
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                <Button size="lg" className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
                   Разгледай каталога
                 </Button>
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
@@ -145,7 +145,7 @@ export default function HomePage() {
                   <div className="h-3 bg-muted rounded w-1/2" />
                 </div>
               </div>
-              <div className="absolute top-10 -left-10 bg-accent text-white p-4 rounded-xl shadow-lg -rotate-6 z-20">
+              <div className="absolute top-10 -left-10 bg-[#FFA500] text-black p-4 rounded-xl shadow-lg -rotate-6 z-20">
                 <div className="text-2xl font-bold">-15%</div>
                 <div className="text-sm">отстъпка</div>
               </div>
@@ -155,18 +155,18 @@ export default function HomePage() {
       </section>
 
       {/* Featured Categories */}
-      <section className="py-16 bg-secondary/30">
+      <section className="py-16 bg-[#E8F0FE]/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-3xl font-bold text-center mb-12">Категории</h2>
+          <h2 className="font-heading text-3xl font-bold text-center mb-12 text-[#0047AB]">Категории</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/catalog?category=${category.slug}`}
-                className="group bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow border border-transparent hover:border-primary/20"
+                className="group bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-all border border-transparent hover:border-[#0047AB]/30 hover:-translate-y-1"
               >
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                  <category.icon className="h-6 w-6 text-primary group-hover:text-white" />
+                <div className="w-12 h-12 mx-auto mb-4 bg-[#0047AB]/10 rounded-full flex items-center justify-center group-hover:bg-[#0047AB] group-hover:text-white transition-colors">
+                  <category.icon className="h-6 w-6 text-[#0047AB] group-hover:text-white" />
                 </div>
                 <h3 className="font-medium text-foreground">{category.name}</h3>
                 <p className="text-sm text-muted-foreground mt-1">{category.count} книги</p>
@@ -180,8 +180,8 @@ export default function HomePage() {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="font-heading text-3xl font-bold">Препоръчани</h2>
-            <Link href="/catalog" className="text-primary hover:text-accent transition-colors">
+            <h2 className="font-heading text-3xl font-bold text-[#0047AB]">Препоръчани</h2>
+            <Link href="/catalog" className="text-[#0047AB] hover:text-[#FFA500] transition-colors font-medium">
               Виж всички →
             </Link>
           </div>
@@ -193,7 +193,7 @@ export default function HomePage() {
                     <BookOpen className="h-16 w-16 text-primary/20" />
                   </div>
                   {book.salePrice && (
-                    <div className="absolute top-2 left-2 bg-accent text-white text-xs px-2 py-1 rounded">
+                    <div className="absolute top-2 left-2 bg-[#FFA500] text-black text-xs px-2 py-1 rounded font-semibold">
                       -{Math.round((1 - book.salePrice / book.price) * 100)}%
                     </div>
                   )}
@@ -207,11 +207,11 @@ export default function HomePage() {
                     <div>
                       {book.salePrice ? (
                         <>
-                          <span className="text-lg font-bold text-accent">{book.salePrice.toFixed(2)} лв</span>
+                          <span className="text-lg font-bold text-[#0047AB]">{book.salePrice.toFixed(2)} лв</span>
                           <span className="text-sm text-muted-foreground line-through ml-2">{book.price.toFixed(2)} лв</span>
                         </>
                       ) : (
-                        <span className="text-lg font-bold">{book.price.toFixed(2)} лв</span>
+                        <span className="text-lg font-bold text-[#0047AB]">{book.price.toFixed(2)} лв</span>
                       )}
                     </div>
                     <Button size="sm" variant="outline">
@@ -226,25 +226,25 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="py-16 bg-primary text-white">
+      <section className="py-16 bg-gradient-to-br from-[#0047AB] via-[#003380] to-[#0047AB] text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="space-y-4">
-              <div className="w-16 h-16 mx-auto bg-white/10 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto bg-[#FFA500] rounded-full flex items-center justify-center text-black">
                 <BookOpen className="h-8 w-8" />
               </div>
               <h3 className="font-heading text-xl font-semibold">Богат избор</h3>
               <p className="text-white/80">Над 10 000 заглавия техническа литература, учебници и специализирани издания</p>
             </div>
             <div className="space-y-4">
-              <div className="w-16 h-16 mx-auto bg-white/10 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto bg-[#FFA500] rounded-full flex items-center justify-center text-black">
                 <MapPin className="h-8 w-8" />
               </div>
               <h3 className="font-heading text-xl font-semibold">4 магазина</h3>
               <p className="text-white/80">Посетете ни във Варна или поръчайте онлайн с бърза доставка</p>
             </div>
             <div className="space-y-4">
-              <div className="w-16 h-16 mx-auto bg-white/10 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto bg-[#FFA500] rounded-full flex items-center justify-center text-black">
                 <Phone className="h-8 w-8" />
               </div>
               <h3 className="font-heading text-xl font-semibold">Подкрепа</h3>
@@ -260,10 +260,10 @@ export default function HomePage() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="bg-primary text-primary-foreground p-1.5 rounded">
+                <div className="bg-[#0047AB] text-white p-1.5 rounded">
                   <BookOpen className="h-5 w-5" />
                 </div>
-                <span className="font-heading font-bold text-lg">АБВ</span>
+                <span className="font-heading font-bold text-lg text-[#0047AB]">АБВ</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 Техническа книжарница от 1975 г. Специализирана литература, учебници и професионални издания.
@@ -272,19 +272,19 @@ export default function HomePage() {
             <div>
               <h4 className="font-semibold mb-4">Категории</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><Link href="/catalog" className="hover:text-primary">Програмиране</Link></li>
-                <li><Link href="/catalog" className="hover:text-primary">ИТ Сертификации</Link></li>
-                <li><Link href="/catalog" className="hover:text-primary">Учебници</Link></li>
-                <li><Link href="/catalog" className="hover:text-primary">Инженерство</Link></li>
+                <li><Link href="/catalog" className="hover:text-[#0047AB] transition-colors">Програмиране</Link></li>
+                <li><Link href="/catalog" className="hover:text-[#0047AB] transition-colors">ИТ Сертификации</Link></li>
+                <li><Link href="/catalog" className="hover:text-[#0047AB] transition-colors">Учебници</Link></li>
+                <li><Link href="/catalog" className="hover:text-[#0047AB] transition-colors">Инженерство</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Информация</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><Link href="/about" className="hover:text-primary">За нас</Link></li>
-                <li><Link href="/stores" className="hover:text-primary">Магазини</Link></li>
-                <li><Link href="/contact" className="hover:text-primary">Контакти</Link></li>
-                <li><Link href="/delivery" className="hover:text-primary">Доставка</Link></li>
+                <li><Link href="/about" className="hover:text-[#0047AB] transition-colors">За нас</Link></li>
+                <li><Link href="/stores" className="hover:text-[#0047AB] transition-colors">Магазини</Link></li>
+                <li><Link href="/contact" className="hover:text-[#0047AB] transition-colors">Контакти</Link></li>
+                <li><Link href="/delivery" className="hover:text-[#0047AB] transition-colors">Доставка</Link></li>
               </ul>
             </div>
             <div>
