@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, ShoppingCart, BookOpen, Star, ArrowRight } from "lucide-react";
+import { Search, ShoppingCart, BookOpen, Star, ArrowRight, Phone, MapPin, Truck } from "lucide-react";
 import Link from "next/link";
 
 export default function HomePage() {
@@ -320,4 +320,4 @@ const features = [
   },
 ];
 
-import { MapPin, Phone as PhoneIcon, Truck } from "lucide-react";
+

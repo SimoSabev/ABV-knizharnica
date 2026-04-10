@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, MapPin, Phone, Mail, Facebook, Instagram, Clock, CreditCard, Truck, Shield } from "lucide-react";
+import { BookOpen, MapPin, Phone, Mail, Clock, CreditCard, Truck, Shield } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -66,11 +66,11 @@ export default function Footer() {
               Техническа книжарница от 1975 г. Специализирана литература, учебници и професионални издания за всички.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="bg-white/10 hover:bg-[#0047AB] p-2 rounded-lg transition-colors">
-                <Facebook className="h-5 w-5" />
+              <a href="#" className="bg-white/10 hover:bg-[#0047AB] p-2 rounded-lg transition-colors text-sm font-bold">
+                FB
               </a>
-              <a href="#" className="bg-white/10 hover:bg-[#0047AB] p-2 rounded-lg transition-colors">
-                <Instagram className="h-5 w-5" />
+              <a href="#" className="bg-white/10 hover:bg-[#0047AB] p-2 rounded-lg transition-colors text-sm font-bold">
+                IG
               </a>
             </div>
           </div>

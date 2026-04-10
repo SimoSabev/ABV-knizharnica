@@ -112,7 +112,7 @@ export default function AccountPage() {
                         <div key={order} className="flex items-center justify-between p-4 border rounded-lg">
                           <div>
                             <p className="font-medium">#1234{order}</p>
-                            <p className="text-sm text-muted-foreground">{(15 - order).03.2026}</p>
+                            <p className="text-sm text-muted-foreground">{(15 - order) + ".03.2026"}</p>
                           </div>
                           <div className="text-right">
                             <p className="font-bold text-[#0047AB]">{(100 + order * 20).toFixed(2)} лв</p>

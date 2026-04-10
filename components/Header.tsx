@@ -114,31 +114,31 @@ export default function Header() {
               </Button>
               
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger>
                   <Button variant="ghost" size="icon" className="hidden sm:flex">
                     <User className="h-5 w-5 text-[#0047AB]" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuItem asChild>
+                  <DropdownMenuItem>
                     <Link href="/account" className="flex items-center gap-2">
                       <User className="h-4 w-4" />
                       Моят профил
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
+                  <DropdownMenuItem>
                     <Link href="/account/orders" className="flex items-center gap-2">
                       <Package className="h-4 w-4" />
                       Моите поръчки
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
+                  <DropdownMenuItem>
                     <Link href="/account/wishlist" className="flex items-center gap-2">
                       <Heart className="h-4 w-4" />
                       Любими
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
+                  <DropdownMenuItem>
                     <Link href="/account/settings" className="flex items-center gap-2">
                       <Settings className="h-4 w-4" />
                       Настройки
@@ -161,7 +161,7 @@ export default function Header() {
 
               {/* Mobile Menu */}
               <Sheet>
-                <SheetTrigger asChild>
+                <SheetTrigger>
                   <Button variant="ghost" size="icon" className="lg:hidden">
                     <Menu className="h-5 w-5 text-[#0047AB]" />
                   </Button>
@@ -238,7 +238,7 @@ export default function Header() {
 function NavDropdown({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger>
         <Button 
           variant="ghost" 
           className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE]"
@@ -249,7 +249,7 @@ function NavDropdown({ title, items }: { title: string; items: { label: string; 
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">
         {items.map((item, index) => (
-          <DropdownMenuItem key={index} asChild>
+          <DropdownMenuItem key={index}>
             <Link href={item.href} className="cursor-pointer">
               {item.label}
             </Link>
