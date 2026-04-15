@@ -131,7 +131,7 @@ export default function CheckoutPage() {
                 </label>
               </div>
 
-              <Button className="w-full bg-[#0047AB] hover:bg-[#003380] h-12 text-lg">
+              <Button className="w-full bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold h-12 text-lg">
                 Завърши поръчката
               </Button>
             </div>

@@ -63,7 +63,7 @@ export default function HomePage() {
                     </Button>
                   </Link>
                   <Link href="/about">
-                    <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                    <Button size="lg" variant="outline" className="border-white text-white bg-primary transition-all ">
                       Научи повече
                     </Button>
                   </Link>
@@ -228,7 +228,7 @@ export default function HomePage() {
                     </div>
                     <Button 
                       size="sm" 
-                      className="w-full mt-3 bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold"
+                      className="w-full mt-3 bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold"
                       onClick={() => handleAddToCart(book)}
                     >
                       {addedId === book.id ? (
@@ -324,7 +324,7 @@ export default function HomePage() {
                     placeholder="Вашият email адрес" 
                     className="flex-1 border-[#FFD700] focus:border-[#FFA500] focus:ring-[#FFD700]"
                   />
-                  <Button className="bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold">
+                  <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">
                     Абонирай се
                   </Button>
                 </div>

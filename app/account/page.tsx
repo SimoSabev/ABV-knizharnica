@@ -128,7 +128,7 @@ export default function AccountPage() {
                   <div className="bg-white rounded-xl shadow-sm p-6">
                     <div className="flex justify-between items-center mb-4">
                       <h3 className="font-semibold text-lg">Запазени адреси</h3>
-                      <Button className="bg-[#0047AB]">Добави адрес</Button>
+                      <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold">Добави адрес</Button>
                     </div>
                     <div className="space-y-4">
                       <div className="p-4 border rounded-lg border-[#0047AB]">

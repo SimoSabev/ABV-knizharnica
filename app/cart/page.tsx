@@ -110,7 +110,7 @@ export default function CartPage() {
                 </div>
 
                 <Link href="/checkout">
-                  <Button className="w-full mt-6 bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold h-12">
+                  <Button className="w-full mt-6 bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold h-12">
                     Към плащане
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
@@ -136,7 +136,7 @@ export default function CartPage() {
                 Разгледайте нашия богат каталог и добавете любимите си книги
               </p>
               <Link href="/catalog">
-                <Button className="bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold px-8">
+                <Button className="bg-[#FFA500] hover:bg-[#FF8C00] text-black font-semibold px-8">
                   Разгледай каталога
                 </Button>
               </Link>

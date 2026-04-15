@@ -113,7 +113,7 @@ export default function Header() {
                 />
                 <Button 
                   size="sm" 
-                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#FFD700] hover:bg-[#FFA500] text-black font-semibold h-7"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#0047AB] hover:bg-[#003380] text-white font-semibold h-7"
                 >
                   Търси
                 </Button>
@@ -183,38 +183,110 @@ export default function Header() {
                     <Menu className="h-5 w-5 text-[#0047AB]" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[300px]">
-                  <div className="flex flex-col gap-4 mt-8">
-                    <Link href="/catalog" className="text-lg font-medium text-[#0047AB]">
+                <SheetContent side="right" className="w-[320px] p-0">
+                  {/* Header with Logo */}
+                  <div className="bg-gradient-to-r from-[#0047AB] to-[#003380] p-6">
+                    <Link href="/" className="flex items-center gap-3">
+                      <div className="bg-white text-[#0047AB] p-2 rounded-lg shadow-lg">
+                        <BookOpen className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h1 className="font-heading text-xl font-bold text-white leading-none">АБВ</h1>
+                        <p className="text-xs text-[#FFD700] font-bold tracking-wide">ТЕХНИЧЕСКА КНИЖАРНИЦА</p>
+                      </div>
+                    </Link>
+                  </div>
+                  
+                  {/* Menu Content */}
+                  <div className="flex flex-col gap-1 p-4">
+                    <div className="text-xs font-semibold text-[#0047AB] uppercase tracking-wider mb-2 mt-2 px-2">Категории</div>
+                    <Link 
+                      href="/catalog" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <BookOpen className="h-4 w-4 text-[#0047AB]" />
                       Всички книги
                     </Link>
-                    <Link href="/catalog?category=programming" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
+                    <Link 
+                      href="/catalog?category=programming" 
+                      className="flex items-center gap-3 px-3 py-2.5 text-sm text-muted-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors pl-10"
+                    >
                       Програмиране
                     </Link>
-                    <Link href="/catalog?category=certifications" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
-                      Сертификации
+                    <Link 
+                      href="/catalog?category=certifications" 
+                      className="flex items-center gap-3 px-3 py-2.5 text-sm text-muted-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors pl-10"
+                    >
+                      ИТ Сертификации
                     </Link>
-                    <Link href="/catalog?category=textbooks" className="text-sm pl-4 text-muted-foreground hover:text-[#0047AB]">
+                    <Link 
+                      href="/catalog?category=textbooks" 
+                      className="flex items-center gap-3 px-3 py-2.5 text-sm text-muted-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors pl-10"
+                    >
                       Учебници
                     </Link>
-                    <Link href="/promotions" className="text-lg font-medium text-[#0047AB]">
+
+                    <div className="h-px bg-gray-200 my-3" />
+                    
+                    <div className="text-xs font-semibold text-[#0047AB] uppercase tracking-wider mb-2 px-2">Навигация</div>
+                    <Link 
+                      href="/promotions" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <span className="w-4 h-4 rounded-full bg-[#FFA500] flex items-center justify-center text-[8px] text-black font-bold">%</span>
                       Промоции
                     </Link>
-                    <Link href="/stores" className="text-lg font-medium text-[#0047AB]">
+                    <Link 
+                      href="/stores" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <MapPin className="h-4 w-4 text-[#0047AB]" />
                       Магазини
                     </Link>
-                    <Link href="/about" className="text-lg font-medium text-[#0047AB]">
+                    <Link 
+                      href="/about" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <Info className="h-4 w-4 text-[#0047AB]" />
                       За нас
                     </Link>
-                    <Link href="/contact" className="text-lg font-medium text-[#0047AB]">
+                    <Link 
+                      href="/contact" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <Mail className="h-4 w-4 text-[#0047AB]" />
                       Контакти
                     </Link>
-                    <div className="border-t pt-4 mt-4">
-                      <Link href="/account" className="text-lg font-medium text-[#0047AB] flex items-center gap-2">
-                        <User className="h-5 w-5" />
-                        Моят профил
-                      </Link>
-                    </div>
+
+                    <div className="h-px bg-gray-200 my-3" />
+                    
+                    <div className="text-xs font-semibold text-[#0047AB] uppercase tracking-wider mb-2 px-2">Профил</div>
+                    <Link 
+                      href="/account" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <User className="h-4 w-4 text-[#0047AB]" />
+                      Моят профил
+                    </Link>
+                    <Link 
+                      href="/account/orders" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <Package className="h-4 w-4 text-[#0047AB]" />
+                      Моите поръчки
+                    </Link>
+                    <Link 
+                      href="/cart" 
+                      className="flex items-center gap-3 px-3 py-3 text-sm font-medium text-foreground hover:text-[#0047AB] hover:bg-[#E8F0FE] rounded-lg transition-colors"
+                    >
+                      <ShoppingCart className="h-4 w-4 text-[#0047AB]" />
+                      Количка
+                      {totalItems > 0 && (
+                        <span className="ml-auto bg-[#FFA500] text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                          {totalItems}
+                        </span>
+                      )}
+                    </Link>
                   </div>
                 </SheetContent>
               </Sheet>
